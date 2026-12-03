@@ -1,26 +1,32 @@
-name: Sync from GitCode
+name: sync-from-gitcode
 
 on:
-  repository_dispatch:
-    types: [gitcode-push]   # 事件类型需与 GitCode WebHook 请求体中的 event_type 完全一致
+  schedule:
+    - cron: '*/5 * * * *'    # 每 5 分钟跑一次
+  workflow_dispatch:         # 支持手动触发
+
+permissions:
+  contents: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout GitHub repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0    # 必须为 0，以获取完整提交历史，便于后续推送
+          fetch-depth: 0
 
-      - name: Push to GitCode
-        env:
-          GITCODE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
+      - name: Fetch from GitCode and push to GitHub
         run: |
-          # 防循环标记：如果最新提交包含 [skip sync]，说明是同步产生的，直接退出
-          if git log -1 --pretty=%B | grep -q "[skip sync]"; then
-            echo "Detected sync commit, skipping."
-            exit 0
-          fi
-          git remote add gitcode https://oauth2:${GITCODE_TOKEN}@gitcode.com/zuqiuxiaojiang/note.git
-          git push gitcode main
+          # 1. 添加 GitCode 远端
+          git remote add gitcode https://gitcode.com/zuqiuxiaojiang/note.git
+          
+          # 2. 拉取 GitCode 的所有分支和 Tag（加 --prune 清理 GitCode 上已删除的远端分支）
+          git fetch gitcode --prune '+refs/heads/*:refs/remotes/gitcode/*' --tags
+          
+          # 3. 推送到 GitHub 并强制覆盖（加 --prune 删除 GitHub 上多余的分支）
+          git push origin --prune '+refs/remotes/gitcode/*:refs/heads/*'
+          
+          # 4. 强制覆盖 Tag
+          git push origin --tags --force
