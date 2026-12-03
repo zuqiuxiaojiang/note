@@ -49,7 +49,7 @@ password();
 [首页](https://zuqiuxiaojiang.github.io) | [个人](https://zuqiuxiaojiang.github.io/-) | [工作](https://zuqiuxiaojiang.github.io/_) | [NOTE](https://zuqiuxiaojiang.github.io/note)
 
 # Git及相关
-## MGit使用方法
+## Git通用部分使用方法
 ### 克隆仓库
 远程地址：
 https://gitee.com/用户名/仓库名.git | https://github.com/用户名/仓库名.git | https://gitcode.com/用户名/仓库名.git | https://atomgit.com/用户名/仓库名.git
