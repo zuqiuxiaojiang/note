@@ -1,26 +1,26 @@
-name: sync-from-gitcode
+name: Sync from GitCode
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'    # 每 5 分钟跑一次（GitHub 允许的最短间隔）
-  workflow_dispatch:         # 也支持手动触发（Actions 页面点 Run）
-
-permissions:
-  contents: write
+  repository_dispatch:
+    types: [gitcode-push]   # 事件类型需与 GitCode WebHook 请求体中的 event_type 完全一致
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout GitHub repo
+      - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0    # 必须为 0，以获取完整提交历史，便于后续推送
 
-      - name: Fetch from GitCode and push to GitHub
+      - name: Push to GitCode
+        env:
+          GITCODE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
         run: |
-          git remote add gitcode https://gitcode.com/zuqiuxiaojiang/note.git
-          git fetch gitcode '+refs/heads/*:refs/remotes/gitcode/*' --tags
-          # 强制把 GitCode 的所有分支推送到 GitHub（镜像语义）
-          git push origin '+refs/remotes/gitcode/*:refs/heads/*'
-          git push origin --tags --force
+          # 防循环标记：如果最新提交包含 [skip sync]，说明是同步产生的，直接退出
+          if git log -1 --pretty=%B | grep -q "[skip sync]"; then
+            echo "Detected sync commit, skipping."
+            exit 0
+          fi
+          git remote add gitcode https://oauth2:${GITCODE_TOKEN}@gitcode.com/zuqiuxiaojiang/note.git
+          git push gitcode main
