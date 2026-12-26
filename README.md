@@ -15,7 +15,7 @@ function password() {
     var attempts = 0; // 当前尝试次数
 
     while (attempts < maxAttempts) {
-        var pass1 = prompt('請輸入 biangbiang 麵的 biang 字，有时直接确认便能进入。', "\uE039");
+        var pass1 = prompt('請輸入 biangbiang 麵的 biang 字。', "\uE039");
         if (!pass1) { // 如果用户取消输入
             alert('您取消了操作，页面将返回上一页');
             window.location.replace("https://zuqiuxiaojiang.github.io/note"); // 替换为上一页的地址
