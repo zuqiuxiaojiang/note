@@ -79,7 +79,7 @@ password();
 ```
 
 ### 第四版
-[APP版](https://github.com/zuqiuxiaojiang/apk/releases)
+[APK版](https://github.com/zuqiuxiaojiang/apk/releases)
 ```bash
-既然以上共享的版本无人编辑，更无人查看，那就改为私用的APP版。
+既然以上共享的版本无人编辑，更无人查看，那就改为私用的APK版。
 ```
