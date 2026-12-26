@@ -44,11 +44,19 @@ password();
 <span class="inline-title">笔记</span>
 </h1>
 
-## 🚏🚶⛩️🏃：
+## NOTE：
 
-[首页](https://zuqiuxiaojiang.github.io) | [个人](https://zuqiuxiaojiang.github.io/-) | [工作](https://zuqiuxiaojiang.github.io/_) | [NOTE](https://zuqiuxiaojiang.github.io/note)
+<h3>
+<p>
+	<a href="https://zuqiuxiaojiang.github.io">首页</a> |
+	<a href="https://zuqiuxiaojiang.github.io/-">个人</a> |
+	<a href="https://zuqiuxiaojiang.github.io/_">工作</a> |
+	<a href="https://zuqiuxiaojiang.github.io/note">NOTE</a>
+</p>
+</h3>
 
 ## 生产消耗报表
+###### 从第二版开始，代码部分由AI完成。
 
 ### 第一版（停更）
 [金山文档版](https://www.kdocs.cn/l/ce3LllnTIh32)
