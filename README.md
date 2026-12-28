@@ -55,32 +55,41 @@ password();
 </p>
 </h3>
 
-## 生产消耗报表
+### 生产消耗报表
 ###### 从第二版开始，代码部分由AI完成。
 
-### 第一版（停更）
+#### 第一版（停更）
 [金山文档版](https://www.kdocs.cn/l/ce3LllnTIh32)
 [腾讯文档版](https://docs.qq.com/sheet/DTmJ6b1NqenhjaUdo)
 ```bash
 以上两版若用，推荐金山文档版。
 ```
 
-### 第二版（停更）
+#### 第二版（停更）
 [Obsidian版](https://gitcode.com/zuqiuxiaojiang/note)
 [Obsidian版](https://atomgit.com/zuqiuxiaojiang/note)
 ```bash
 以上两版使用Obsidian插件Dataview（文件夹「旧版」内的文件）或Datacore和Git。
 ```
 
-### 第三版（停更）
+#### 第三版（停更）
 [前端版](https://gitee.com/zuqiuxiaojiang/note)
 ```bash
 利用前端技术。
 ```
 
-### 第四版
+#### 第四版
 [APK版1](https://github.com/zuqiuxiaojiang/apk/releases)
 [APK版2](https://github.com/zuqiuxiaojiang/app/releases)
 ```bash
-既然以上共享的版本无人编辑，更无人查看，那就改为私用的APK版。
+既然以上共享的版本无人编辑，更无人查看，那就改为自用的APK版。
 ```
+
+### 部分📱
+
+|班组|调度|电工|仪表|浸油|92无水、仪表风|
+|-|-|-|-|-|-|
+|甲班|665550|666109|666309|642500|🈳|
+|乙班|638768|666332|625276|676916|🈳|
+|丙班|666446|🈳|🈳|🈳|🈳|
+|丁班|639293|666363 622331|663056|636252|622292|
