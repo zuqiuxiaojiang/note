@@ -59,14 +59,14 @@ password();
 ###### 从第二版开始，代码部分由AI完成。
 
 #### 第一版（停更）
-[金山文档版](https://www.kdocs.cn/l/ce3LllnTIh32)
+[金山文档版](https://www.kdocs.cn/l/ce3LllnTIh32) |
 [腾讯文档版](https://docs.qq.com/sheet/DTmJ6b1NqenhjaUdo)
 ```bash
 以上两版若用，推荐金山文档版。
 ```
 
 #### 第二版（停更）
-[Obsidian版](https://gitcode.com/zuqiuxiaojiang/note)
+[Obsidian版](https://gitcode.com/zuqiuxiaojiang/note) |
 [Obsidian版](https://atomgit.com/zuqiuxiaojiang/note)
 ```bash
 以上两版使用Obsidian插件Dataview（文件夹「旧版」内的文件）或Datacore和Git。
@@ -79,7 +79,7 @@ password();
 ```
 
 #### 第四版
-[APK版1](https://github.com/zuqiuxiaojiang/apk/releases)
+[APK版1](https://github.com/zuqiuxiaojiang/apk/releases) |
 [APK版2](https://github.com/zuqiuxiaojiang/app/releases)
 ```bash
 既然以上共享的版本无人编辑，更无人查看，那就改为自用的APK版。
